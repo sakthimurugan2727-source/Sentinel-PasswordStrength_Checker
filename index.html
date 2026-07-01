@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SENTINEL - An advanced, real-time password strength checker and cryptographic entropy analyzer. Secure your credentials with enterprise-grade strength metrics.">
+  <title>SENTINEL // Advanced Password Strength Checker</title>
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Glowing Background Orbs -->
+  <div class="glow-orb orb-1" aria-hidden="true"></div>
+  <div class="glow-orb orb-2" aria-hidden="true"></div>
+  <div class="glow-orb orb-3" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="app-header">
+    <div class="container header-container">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <circle cx="12" cy="11" r="3"/>
+          <path d="M12 14v4"/>
+        </svg>
+        <span class="logo-text">SENTINEL<span class="logo-highlight">.SECURE</span></span>
+      </div>
+      <div class="header-badge" id="security-mode-badge">
+        <span class="pulse-dot"></span> LOCAL_DECRYPT_ONLY
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container main-container">
+    
+    <!-- Hero / Title Section -->
+    <section class="hero-section">
+      <div class="security-tag">
+        <svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span>Zero-Knowledge Assessment</span>
+      </div>
+      <h1 class="main-title">Password Strength Checker</h1>
+      <p class="main-subtitle">
+        Analyze your password security in real time and get suggestions to create stronger passwords.
+      </p>
+    </section>
+
+    <!-- Checker & Metrics Grid -->
+    <div class="dashboard-grid">
+      
+      <!-- Left Column: Input, Meter & Generator -->
+      <div class="grid-col left-col">
+        
+        <!-- Input & Strength Meter Card -->
+        <section class="glass-card checker-card">
+          <div class="card-header">
+            <h2 class="card-title">Credential Scanner</h2>
+            <span class="badge badge-neutral" id="strength-badge">No Data</span>
+          </div>
+          
+          <div class="input-group">
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <input 
+                type="password" 
+                id="password-input" 
+                placeholder="Enter password to analyze..." 
+                autocomplete="off" 
+                spellcheck="false"
+                maxlength="128"
+                aria-label="Password to analyze"
+              >
+              <button type="button" id="toggle-password" class="input-action-btn" aria-label="Toggle password visibility" title="Show password">
+                <svg class="eye-icon" id="eye-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="eye-icon hidden" id="eye-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+            </div>
+            <button type="button" id="check-btn" class="primary-btn glow-effect">
+              <span class="btn-text">Check Strength</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Strength Meter Details -->
+          <div class="meter-section">
+            <div class="meter-header">
+              <span class="meter-label">Security Index</span>
+              <span class="meter-value" id="score-value">0%</span>
+            </div>
+            <!-- Progress Bar Tracker -->
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="meter-fill"></div>
+            </div>
+            <!-- Segment indicators -->
+            <div class="progress-segments">
+              <span class="segment-indicator active" data-segment="1"></span>
+              <span class="segment-indicator" data-segment="2"></span>
+              <span class="segment-indicator" data-segment="3"></span>
+              <span class="segment-indicator" data-segment="4"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Password Generator Card -->
+        <section class="glass-card generator-card">
+          <div class="card-header">
+            <h2 class="card-title">Sentinel Generator</h2>
+            <span class="badge badge-accent">Secure Entropy</span>
+          </div>
+
+          <!-- Generated Output -->
+          <div class="generator-output-wrapper">
+            <div class="generated-password-field" id="generated-password-display">••••••••••••••••</div>
+            <button type="button" id="copy-password-btn" class="copy-btn" disabled aria-label="Copy generated password" title="Copy to clipboard">
+              <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span class="tooltip" id="copy-tooltip">Copy</span>
+            </button>
+          </div>
+
+          <!-- Configuration Controls -->
+          <div class="generator-controls">
+            <div class="control-row length-control">
+              <div class="control-label-wrapper">
+                <label for="length-slider">Length</label>
+                <span class="length-val" id="length-display-val">16</span>
+              </div>
+              <input type="range" id="length-slider" min="8" max="64" value="16" step="1">
+            </div>
+
+            <div class="checkbox-grid">
+              <label class="custom-checkbox">
+                <input type="checkbox" id="gen-upper" checked>
+                <span class="checkmark"></span>
+                <span class="checkbox-text">Uppercase (A-Z)</span>
+              </label>
+
+              <label class="custom-checkbox">
+                <input type="checkbox" id="gen-lower" checked>
+                <span class="checkmark"></span>
+                <span class="checkbox-text">Lowercase (a-z)</span>
+              </label>
+
+              <label class="custom-checkbox">
+                <input type="checkbox" id="gen-nums" checked>
+                <span class="checkmark"></span>
+                <span class="checkbox-text">Numbers (0-9)</span>
+              </label>
+
+              <label class="custom-checkbox">
+                <input type="checkbox" id="gen-symbols" checked>
+                <span class="checkmark"></span>
+                <span class="checkbox-text">Symbols (!@#$)</span>
+              </label>
+            </div>
+
+            <button type="button" id="generate-btn" class="secondary-btn">
+              <svg class="btn-icon-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+              </svg>
+              <span>Generate Password</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Verification & Audit Details -->
+      <div class="grid-col right-col">
+        
+        <!-- Live Analysis Card -->
+        <section class="glass-card analysis-card">
+          <div class="card-header">
+            <h2 class="card-title">Security Checklist</h2>
+            <div class="card-subtitle">Real-time heuristics</div>
+          </div>
+
+          <ul class="checklist" id="checklist">
+            <li class="checklist-item" id="chk-length">
+              <span class="checklist-indicator"></span>
+              <span class="checklist-text">Minimum 8 characters</span>
+            </li>
+            <li class="checklist-item" id="chk-upper">
+              <span class="checklist-indicator"></span>
+              <span class="checklist-text">Contains uppercase letters</span>
+            </li>
+            <li class="checklist-item" id="chk-lower">
+              <span class="checklist-indicator"></span>
+              <span class="checklist-text">Contains lowercase letters</span>
+            </li>
+            <li class="checklist-item" id="chk-number">
+              <span class="checklist-indicator"></span>
+              <span class="checklist-text">Contains numbers</span>
+            </li>
+            <li class="checklist-item" id="chk-special">
+              <span class="checklist-indicator"></span>
+              <span class="checklist-text">Contains special characters</span>
+            </li>
+          </ul>
+
+          <!-- Advanced Cryptographic Metrics -->
+          <div class="crypto-metrics" id="crypto-metrics-section">
+            <div class="metric-divider"></div>
+            <div class="metric-grid">
+              <div class="metric-box">
+                <span class="metric-title">Entropy</span>
+                <span class="metric-data" id="metric-entropy">0.0 <span class="metric-unit">bits</span></span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-title">Pool Size</span>
+                <span class="metric-data" id="metric-pool">0 <span class="metric-unit">chars</span></span>
+              </div>
+            </div>
+            <div class="crack-time-display">
+              <span class="crack-title">Estimated Time to Crack:</span>
+              <span class="crack-value" id="metric-crack-time">Instant</span>
+              <span class="crack-desc">via offline supercomputer brute-force</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Suggestions Card -->
+        <section class="glass-card suggestions-card" id="suggestions-panel">
+          <div class="card-header">
+            <h2 class="card-title">Improvement Actions</h2>
+            <span class="suggestions-count" id="suggestions-count-badge">No issues</span>
+          </div>
+
+          <div class="suggestions-list" id="suggestions-list">
+            <div class="suggestion-placeholder">
+              <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <p>Type a password above to begin your structural audit.</p>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+      
+    </div>
+
+    <!-- Simulated Security Audit Loading Modal -->
+    <div class="scanning-modal-overlay" id="scan-modal" aria-hidden="true">
+      <div class="scanning-modal-content glass-card">
+        <div class="scanning-spinner-wrapper">
+          <div class="scanning-ring"></div>
+          <svg class="scanning-lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h3 class="scanning-title">Running Credential Audit...</h3>
+        <p class="scanning-subtitle">Analyzing entropy matrices and breached databases locally.</p>
+        
+        <ul class="scanning-steps">
+          <li class="scan-step" id="scan-step-1">
+            <span class="scan-step-dot"></span>
+            <span>Parsing character pool dimensions...</span>
+          </li>
+          <li class="scan-step" id="scan-step-2">
+            <span class="scan-step-dot"></span>
+            <span>Evaluating dictionary collision vectors...</span>
+          </li>
+          <li class="scan-step" id="scan-step-3">
+            <span class="scan-step-dot"></span>
+            <span>Calculating Shannon Entropy index...</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="app-footer">
+    <div class="container footer-container">
+      <p>Built for learning cybersecurity and password security best practices.</p>
+      <p class="footer-meta">// No network requests are made. All computations run in sandbox memory. v2.4.0</p>
+    </div>
+  </footer>
+
+  <!-- Script File -->
+  <script src="script.js"></script>
+</body>
+</html>
